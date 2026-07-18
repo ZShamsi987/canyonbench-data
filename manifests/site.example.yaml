@@ -1,0 +1,25 @@
+site_id: site_0001
+group: flight_corridor
+target_class: road
+case_type: positive
+longitude: -111.500000
+latitude: 36.900000
+imagery_path: ../sources/site_0001/imagery.tif
+primary_mask_paths:
+  water: ../sources/site_0001/water_primary.tif
+  road: ../sources/site_0001/road_primary.tif
+  field: ../sources/site_0001/field_primary.tif
+secondary_mask_paths:
+  water: ../sources/site_0001/water_secondary.tif
+  road: ../sources/site_0001/road_secondary.tif
+  field: ../sources/site_0001/field_secondary.tif
+detector_score_paths:
+  road: ../sources/site_0001/road_detector_score.tif
+dem_path: ../sources/site_0001/dem.tif
+source_manifest_path: ../sources/site_0001/source_manifest.json
+source_tile_ids: [naip_tile_example]
+feature_ids: [tiger_road_example, osm_way_example]
+imagery_date: "2025-06-01"
+label_date: "2025-05-15"
+native_resolution_m: 0.6
+split:
