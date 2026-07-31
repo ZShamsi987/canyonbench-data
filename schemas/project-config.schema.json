@@ -1,0 +1,495 @@
+{
+  "$defs": {
+    "DatasetConfig": {
+      "additionalProperties": false,
+      "description": "Frozen dataset composition and rendering lattice.",
+      "properties": {
+        "altitudes_agl_m": {
+          "default": [
+            3000.0,
+            8000.0,
+            16000.0,
+            24000.0
+          ],
+          "items": {
+            "type": "number"
+          },
+          "title": "Altitudes Agl M",
+          "type": "array"
+        },
+        "degraded_view_count": {
+          "default": 240,
+          "minimum": 0,
+          "title": "Degraded View Count",
+          "type": "integer"
+        },
+        "gates": {
+          "$ref": "#/$defs/GateConfig"
+        },
+        "geometries": {
+          "default": [
+            "nadir",
+            "oblique"
+          ],
+          "items": {
+            "enum": [
+              "nadir",
+              "oblique"
+            ],
+            "type": "string"
+          },
+          "title": "Geometries",
+          "type": "array"
+        },
+        "height_px": {
+          "default": 1024,
+          "maximum": 4096,
+          "minimum": 128,
+          "title": "Height Px",
+          "type": "integer"
+        },
+        "horizontal_fov_deg": {
+          "default": 40.0,
+          "exclusiveMaximum": 179,
+          "exclusiveMinimum": 1,
+          "title": "Horizontal Fov Deg",
+          "type": "number"
+        },
+        "inject_relief_displacement": {
+          "default": false,
+          "title": "Inject Relief Displacement",
+          "type": "boolean"
+        },
+        "minimum_site_separation_m": {
+          "default": 22000.0,
+          "exclusiveMinimum": 0,
+          "title": "Minimum Site Separation M",
+          "type": "number"
+        },
+        "oblique_pitch_deg": {
+          "default": 20.0,
+          "exclusiveMinimum": 0,
+          "maximum": 45,
+          "title": "Oblique Pitch Deg",
+          "type": "number"
+        },
+        "output_root": {
+          "format": "path",
+          "title": "Output Root",
+          "type": "string"
+        },
+        "quality_calibration": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quality Calibration"
+        },
+        "quotas": {
+          "default": [
+            {
+              "group": "flight_corridor",
+              "per_class": 20,
+              "positive_overrides": {}
+            },
+            {
+              "group": "regional_ood",
+              "per_class": 12,
+              "positive_overrides": {}
+            },
+            {
+              "group": "cross_biome",
+              "per_class": 8,
+              "positive_overrides": {}
+            }
+          ],
+          "items": {
+            "$ref": "#/$defs/SiteQuota"
+          },
+          "title": "Quotas",
+          "type": "array"
+        },
+        "seed": {
+          "default": 2026,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "site_manifest": {
+          "format": "path",
+          "title": "Site Manifest",
+          "type": "string"
+        },
+        "source_root": {
+          "format": "path",
+          "title": "Source Root",
+          "type": "string"
+        },
+        "split_fractions": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "default": {
+            "development": 0.2,
+            "test": 0.6,
+            "validation": 0.2
+          },
+          "propertyNames": {
+            "enum": [
+              "development",
+              "validation",
+              "test"
+            ]
+          },
+          "title": "Split Fractions",
+          "type": "object"
+        },
+        "width_px": {
+          "default": 1024,
+          "maximum": 4096,
+          "minimum": 128,
+          "title": "Width Px",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "source_root",
+        "output_root",
+        "site_manifest"
+      ],
+      "title": "DatasetConfig",
+      "type": "object"
+    },
+    "GateConfig": {
+      "additionalProperties": false,
+      "description": "Preregistered thresholds for gates G1 through G4.",
+      "properties": {
+        "consensus_tolerance_m": {
+          "default": 12.0,
+          "minimum": 0,
+          "title": "Consensus Tolerance M",
+          "type": "number"
+        },
+        "exclusion_detector_min_score": {
+          "default": 0.25,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Exclusion Detector Min Score",
+          "type": "number"
+        },
+        "extinction_width_px": {
+          "default": 1.0,
+          "exclusiveMinimum": 0,
+          "title": "Extinction Width Px",
+          "type": "number"
+        },
+        "field_maximum_date_gap_days": {
+          "default": 550,
+          "minimum": 0,
+          "title": "Field Maximum Date Gap Days",
+          "type": "integer"
+        },
+        "maximum_date_gap_days": {
+          "default": 1095,
+          "minimum": 0,
+          "title": "Maximum Date Gap Days",
+          "type": "integer"
+        },
+        "maximum_occlusion_fraction": {
+          "default": 0.25,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Maximum Occlusion Fraction",
+          "type": "number"
+        },
+        "minimum_apparent_width_px": {
+          "default": 1.0,
+          "exclusiveMinimum": 0,
+          "title": "Minimum Apparent Width Px",
+          "type": "number"
+        },
+        "minimum_boundary_distance_px": {
+          "default": 2.0,
+          "minimum": 0,
+          "title": "Minimum Boundary Distance Px",
+          "type": "number"
+        },
+        "minimum_component_px": {
+          "default": 4,
+          "minimum": 1,
+          "title": "Minimum Component Px",
+          "type": "integer"
+        },
+        "minimum_consensus_fraction": {
+          "default": 0.5,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Minimum Consensus Fraction",
+          "type": "number"
+        },
+        "minimum_local_contrast": {
+          "default": 0.03,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Minimum Local Contrast",
+          "type": "number"
+        },
+        "negative_safety_buffer_m": {
+          "default": 30.0,
+          "minimum": 0,
+          "title": "Negative Safety Buffer M",
+          "type": "number"
+        },
+        "road_minimum_apparent_width_px": {
+          "default": 2.0,
+          "exclusiveMinimum": 0,
+          "title": "Road Minimum Apparent Width Px",
+          "type": "number"
+        }
+      },
+      "title": "GateConfig",
+      "type": "object"
+    },
+    "InterventionConfig": {
+      "additionalProperties": false,
+      "description": "Registered intervention operators, deletion schedule, and distractor matching.",
+      "properties": {
+        "feather_px": {
+          "default": 5,
+          "minimum": 0,
+          "title": "Feather Px",
+          "type": "integer"
+        },
+        "fractions": {
+          "default": [
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "items": {
+            "type": "number"
+          },
+          "title": "Fractions",
+          "type": "array"
+        },
+        "maximum_match_smd": {
+          "default": 0.25,
+          "exclusiveMinimum": 0,
+          "title": "Maximum Match Smd",
+          "type": "number"
+        },
+        "operators": {
+          "default": [
+            "blur",
+            "texture",
+            "frequency",
+            "inpaint"
+          ],
+          "items": {
+            "enum": [
+              "blur",
+              "texture",
+              "frequency",
+              "inpaint"
+            ],
+            "type": "string"
+          },
+          "title": "Operators",
+          "type": "array"
+        },
+        "random_candidates": {
+          "default": 256,
+          "minimum": 10,
+          "title": "Random Candidates",
+          "type": "integer"
+        },
+        "seed": {
+          "default": 2026,
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "title": "InterventionConfig",
+      "type": "object"
+    },
+    "SiteQuota": {
+      "additionalProperties": false,
+      "description": "Site counts per feature class for one geographic group.",
+      "properties": {
+        "group": {
+          "enum": [
+            "flight_corridor",
+            "regional_ood",
+            "cross_biome"
+          ],
+          "title": "Group",
+          "type": "string"
+        },
+        "per_class": {
+          "exclusiveMinimum": 0,
+          "title": "Per Class",
+          "type": "integer"
+        },
+        "positive_overrides": {
+          "additionalProperties": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "propertyNames": {
+            "enum": [
+              "water",
+              "road",
+              "field"
+            ]
+          },
+          "title": "Positive Overrides",
+          "type": "object"
+        }
+      },
+      "required": [
+        "group",
+        "per_class"
+      ],
+      "title": "SiteQuota",
+      "type": "object"
+    },
+    "TraceProtocolConfig": {
+      "additionalProperties": false,
+      "description": "Registered query protocol: grid sizes, cell budgets, tier sizes, and Tier B operators.",
+      "properties": {
+        "causal_core_views": {
+          "default": 160,
+          "title": "Causal Core Views",
+          "type": "integer"
+        },
+        "causal_operators": {
+          "default": [
+            "blur",
+            "texture",
+            "frequency"
+          ],
+          "items": {
+            "enum": [
+              "blur",
+              "texture",
+              "frequency",
+              "inpaint"
+            ],
+            "type": "string"
+          },
+          "title": "Causal Operators",
+          "type": "array"
+        },
+        "cell_budgets": {
+          "default": [
+            3,
+            6,
+            10
+          ],
+          "items": {
+            "type": "integer"
+          },
+          "title": "Cell Budgets",
+          "type": "array"
+        },
+        "grid_sizes": {
+          "default": [
+            4,
+            6,
+            8
+          ],
+          "items": {
+            "type": "integer"
+          },
+          "title": "Grid Sizes",
+          "type": "array"
+        },
+        "metered_causal_operators": {
+          "default": [
+            "blur"
+          ],
+          "items": {
+            "enum": [
+              "blur",
+              "texture",
+              "frequency",
+              "inpaint"
+            ],
+            "type": "string"
+          },
+          "title": "Metered Causal Operators",
+          "type": "array"
+        },
+        "operator_agreement_views": {
+          "default": 40,
+          "minimum": 0,
+          "title": "Operator Agreement Views",
+          "type": "integer"
+        },
+        "parse_retries": {
+          "default": 3,
+          "maximum": 10,
+          "minimum": 0,
+          "title": "Parse Retries",
+          "type": "integer"
+        },
+        "prompt_cave_views": {
+          "default": 120,
+          "title": "Prompt Cave Views",
+          "type": "integer"
+        },
+        "robustness_views": {
+          "default": 80,
+          "title": "Robustness Views",
+          "type": "integer"
+        },
+        "screening_views": {
+          "default": 960,
+          "title": "Screening Views",
+          "type": "integer"
+        },
+        "seed": {
+          "default": 2026,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "sensitivity_on_metered_models": {
+          "default": false,
+          "title": "Sensitivity On Metered Models",
+          "type": "boolean"
+        }
+      },
+      "title": "TraceProtocolConfig",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Top-level project config: dataset, interventions, and protocol.",
+  "properties": {
+    "dataset": {
+      "$ref": "#/$defs/DatasetConfig"
+    },
+    "interventions": {
+      "$ref": "#/$defs/InterventionConfig"
+    },
+    "protocol": {
+      "$ref": "#/$defs/TraceProtocolConfig"
+    },
+    "schema_version": {
+      "default": "4.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "dataset"
+  ],
+  "title": "ProjectConfig",
+  "type": "object"
+}

@@ -1,0 +1,483 @@
+{
+  "$defs": {
+    "CameraSpec": {
+      "additionalProperties": false,
+      "description": "Virtual-camera geometry for one generated view.\n\nAngles are in degrees; ``pitch_deg`` 0 is nadir. ``source_crs`` is the\nprojected CRS of the site's source rasters.",
+      "properties": {
+        "altitude_agl_m": {
+          "exclusiveMinimum": 0,
+          "title": "Altitude Agl M",
+          "type": "number"
+        },
+        "height_px": {
+          "default": 1024,
+          "maximum": 8192,
+          "minimum": 128,
+          "title": "Height Px",
+          "type": "integer"
+        },
+        "horizontal_fov_deg": {
+          "default": 40.0,
+          "exclusiveMaximum": 179,
+          "exclusiveMinimum": 1,
+          "title": "Horizontal Fov Deg",
+          "type": "number"
+        },
+        "latitude": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Latitude",
+          "type": "number"
+        },
+        "longitude": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Longitude",
+          "type": "number"
+        },
+        "pitch_deg": {
+          "default": 0.0,
+          "maximum": 45,
+          "minimum": 0,
+          "title": "Pitch Deg",
+          "type": "number"
+        },
+        "source_crs": {
+          "default": "EPSG:26912",
+          "pattern": "^EPSG:\\d+$",
+          "title": "Source Crs",
+          "type": "string"
+        },
+        "width_px": {
+          "default": 1024,
+          "maximum": 8192,
+          "minimum": 128,
+          "title": "Width Px",
+          "type": "integer"
+        },
+        "yaw_deg": {
+          "default": 0.0,
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Yaw Deg",
+          "type": "number"
+        }
+      },
+      "required": [
+        "longitude",
+        "latitude",
+        "altitude_agl_m"
+      ],
+      "title": "CameraSpec",
+      "type": "object"
+    },
+    "FeatureDerived": {
+      "additionalProperties": false,
+      "description": "Measurements of one feature in one view, computed by ``derived.derive_feature``.",
+      "properties": {
+        "aliasing_risk": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Aliasing Risk",
+          "type": "number"
+        },
+        "area_fraction": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Area Fraction",
+          "type": "number"
+        },
+        "area_px": {
+          "minimum": 0,
+          "title": "Area Px",
+          "type": "integer"
+        },
+        "boundary_distance_px": {
+          "minimum": 0,
+          "title": "Boundary Distance Px",
+          "type": "number"
+        },
+        "case_type": {
+          "enum": [
+            "positive",
+            "negative",
+            "extinction"
+          ],
+          "title": "Case Type",
+          "type": "string"
+        },
+        "component_count": {
+          "minimum": 0,
+          "title": "Component Count",
+          "type": "integer"
+        },
+        "detector_mean_score": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detector Mean Score"
+        },
+        "extinction": {
+          "title": "Extinction",
+          "type": "boolean"
+        },
+        "grid_occupancy": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Grid Occupancy",
+          "type": "object"
+        },
+        "grid_target_pixel_counts": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "title": "Grid Target Pixel Counts",
+          "type": "object"
+        },
+        "interior_distance_px": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "Interior Distance Px",
+          "type": "number"
+        },
+        "largest_component_px": {
+          "minimum": 0,
+          "title": "Largest Component Px",
+          "type": "integer"
+        },
+        "local_contrast": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Local Contrast",
+          "type": "number"
+        },
+        "median_width_px": {
+          "minimum": 0,
+          "title": "Median Width Px",
+          "type": "number"
+        },
+        "minimum_width_px": {
+          "minimum": 0,
+          "title": "Minimum Width Px",
+          "type": "number"
+        },
+        "occlusion_fraction": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Occlusion Fraction",
+          "type": "number"
+        },
+        "present": {
+          "title": "Present",
+          "type": "boolean"
+        },
+        "resolvability_score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Resolvability Score",
+          "type": "number"
+        },
+        "resolvable": {
+          "title": "Resolvable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "present",
+        "case_type",
+        "area_px",
+        "area_fraction",
+        "component_count",
+        "largest_component_px",
+        "minimum_width_px",
+        "median_width_px",
+        "boundary_distance_px",
+        "occlusion_fraction",
+        "local_contrast",
+        "aliasing_risk",
+        "resolvability_score",
+        "resolvable",
+        "extinction",
+        "grid_occupancy",
+        "grid_target_pixel_counts"
+      ],
+      "title": "FeatureDerived",
+      "type": "object"
+    },
+    "QualityParameters": {
+      "additionalProperties": false,
+      "description": "One calibrated degradation; parameters remain zero when not selected.",
+      "properties": {
+        "blur_sigma": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "Blur Sigma",
+          "type": "number"
+        },
+        "calibration_source_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calibration Source Sha256"
+        },
+        "contrast_scale": {
+          "default": 1.0,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Contrast Scale",
+          "type": "number"
+        },
+        "degradation": {
+          "default": "none",
+          "enum": [
+            "none",
+            "blur",
+            "haze",
+            "exposure",
+            "saturation",
+            "contrast",
+            "jpeg"
+          ],
+          "title": "Degradation",
+          "type": "string"
+        },
+        "exposure_ev": {
+          "default": 0.0,
+          "maximum": 4,
+          "minimum": -4,
+          "title": "Exposure Ev",
+          "type": "number"
+        },
+        "haze_strength": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Haze Strength",
+          "type": "number"
+        },
+        "jpeg_quality": {
+          "default": 100,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Jpeg Quality",
+          "type": "integer"
+        },
+        "saturation_scale": {
+          "default": 1.0,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Saturation Scale",
+          "type": "number"
+        }
+      },
+      "title": "QualityParameters",
+      "type": "object"
+    },
+    "ReliefDisplacement": {
+      "additionalProperties": false,
+      "description": "Reported sim-to-real relief gap of one synthesized orthophoto view.",
+      "properties": {
+        "corner_displacement_m": {
+          "minimum": 0,
+          "title": "Corner Displacement M",
+          "type": "number"
+        },
+        "corner_displacement_px": {
+          "minimum": 0,
+          "title": "Corner Displacement Px",
+          "type": "number"
+        },
+        "dem_available": {
+          "title": "Dem Available",
+          "type": "boolean"
+        },
+        "displacement_ratio": {
+          "minimum": 0,
+          "title": "Displacement Ratio",
+          "type": "number"
+        },
+        "edge_displacement_px": {
+          "minimum": 0,
+          "title": "Edge Displacement Px",
+          "type": "number"
+        },
+        "height_agl_m": {
+          "exclusiveMinimum": 0,
+          "title": "Height Agl M",
+          "type": "number"
+        },
+        "injected": {
+          "default": false,
+          "title": "Injected",
+          "type": "boolean"
+        },
+        "relief_m": {
+          "minimum": 0,
+          "title": "Relief M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "relief_m",
+        "height_agl_m",
+        "displacement_ratio",
+        "edge_displacement_px",
+        "corner_displacement_px",
+        "corner_displacement_m",
+        "dem_available"
+      ],
+      "title": "ReliefDisplacement",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Manifest of one rendered view: camera, quality, feature measurements, and hashes.",
+  "properties": {
+    "camera": {
+      "$ref": "#/$defs/CameraSpec"
+    },
+    "depth_sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Depth Sha256"
+    },
+    "features": {
+      "additionalProperties": {
+        "$ref": "#/$defs/FeatureDerived"
+      },
+      "propertyNames": {
+        "enum": [
+          "water",
+          "road",
+          "field"
+        ]
+      },
+      "title": "Features",
+      "type": "object"
+    },
+    "geometry": {
+      "enum": [
+        "nadir",
+        "oblique"
+      ],
+      "title": "Geometry",
+      "type": "string"
+    },
+    "mask_sha256": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "propertyNames": {
+        "enum": [
+          "water",
+          "road",
+          "field"
+        ]
+      },
+      "title": "Mask Sha256",
+      "type": "object"
+    },
+    "quality": {
+      "$ref": "#/$defs/QualityParameters"
+    },
+    "relief_displacement": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReliefDisplacement"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "rgb_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Rgb Sha256",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "4.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "site_id": {
+      "pattern": "^site_\\d{4,}$",
+      "title": "Site Id",
+      "type": "string"
+    },
+    "source_manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source Manifest Sha256",
+      "type": "string"
+    },
+    "split": {
+      "enum": [
+        "development",
+        "validation",
+        "test"
+      ],
+      "title": "Split",
+      "type": "string"
+    },
+    "target_class": {
+      "enum": [
+        "water",
+        "road",
+        "field"
+      ],
+      "title": "Target Class",
+      "type": "string"
+    },
+    "view_id": {
+      "pattern": "^view_[a-z0-9_]+$",
+      "title": "View Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "site_id",
+    "view_id",
+    "split",
+    "target_class",
+    "geometry",
+    "camera",
+    "quality",
+    "features",
+    "rgb_sha256",
+    "mask_sha256",
+    "source_manifest_sha256"
+  ],
+  "title": "ViewManifest",
+  "type": "object"
+}

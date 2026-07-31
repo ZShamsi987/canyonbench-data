@@ -1,0 +1,189 @@
+{
+  "$defs": {
+    "SourceRecord": {
+      "additionalProperties": false,
+      "description": "One immutable public source used to create a site.\n\n``redistribution`` records whether the license allows republishing the data\nitself, only its metadata, or neither.",
+      "properties": {
+        "access_date": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Access Date",
+          "type": "string"
+        },
+        "acquisition_date": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Acquisition Date",
+          "type": "string"
+        },
+        "attribution": {
+          "minLength": 1,
+          "title": "Attribution",
+          "type": "string"
+        },
+        "feature_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Feature Ids",
+          "type": "array"
+        },
+        "license": {
+          "minLength": 1,
+          "title": "License",
+          "type": "string"
+        },
+        "native_resolution_m": {
+          "exclusiveMinimum": 0,
+          "title": "Native Resolution M",
+          "type": "number"
+        },
+        "product": {
+          "minLength": 1,
+          "title": "Product",
+          "type": "string"
+        },
+        "provider": {
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "redistribution": {
+          "enum": [
+            "allowed",
+            "metadata_only",
+            "prohibited",
+            "pending"
+          ],
+          "title": "Redistribution",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "terms_url": {
+          "minLength": 1,
+          "title": "Terms Url",
+          "type": "string"
+        },
+        "tile_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tile Ids",
+          "type": "array"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "provider",
+        "product",
+        "version",
+        "acquisition_date",
+        "access_date",
+        "native_resolution_m",
+        "url",
+        "sha256",
+        "license",
+        "terms_url",
+        "attribution",
+        "redistribution"
+      ],
+      "title": "SourceRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "All frozen sources and gate inputs for a base site.",
+  "properties": {
+    "detector_sources": {
+      "additionalProperties": {
+        "$ref": "#/$defs/SourceRecord"
+      },
+      "propertyNames": {
+        "enum": [
+          "water",
+          "road",
+          "field"
+        ]
+      },
+      "title": "Detector Sources",
+      "type": "object"
+    },
+    "feature_sources": {
+      "additionalProperties": {
+        "items": {
+          "$ref": "#/$defs/SourceRecord"
+        },
+        "type": "array"
+      },
+      "propertyNames": {
+        "enum": [
+          "water",
+          "road",
+          "field"
+        ]
+      },
+      "title": "Feature Sources",
+      "type": "object"
+    },
+    "flight_source_sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Flight Source Sha256"
+    },
+    "imagery": {
+      "$ref": "#/$defs/SourceRecord"
+    },
+    "schema_version": {
+      "default": "4.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "site_id": {
+      "pattern": "^site_\\d{4,}$",
+      "title": "Site Id",
+      "type": "string"
+    },
+    "terrain": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SourceRecord"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "site_id",
+    "imagery",
+    "feature_sources"
+  ],
+  "title": "SourceManifest",
+  "type": "object"
+}

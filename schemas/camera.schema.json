@@ -1,0 +1,71 @@
+{
+  "additionalProperties": false,
+  "description": "Virtual-camera geometry for one generated view.\n\nAngles are in degrees; ``pitch_deg`` 0 is nadir. ``source_crs`` is the\nprojected CRS of the site's source rasters.",
+  "properties": {
+    "altitude_agl_m": {
+      "exclusiveMinimum": 0,
+      "title": "Altitude Agl M",
+      "type": "number"
+    },
+    "height_px": {
+      "default": 1024,
+      "maximum": 8192,
+      "minimum": 128,
+      "title": "Height Px",
+      "type": "integer"
+    },
+    "horizontal_fov_deg": {
+      "default": 40.0,
+      "exclusiveMaximum": 179,
+      "exclusiveMinimum": 1,
+      "title": "Horizontal Fov Deg",
+      "type": "number"
+    },
+    "latitude": {
+      "maximum": 90,
+      "minimum": -90,
+      "title": "Latitude",
+      "type": "number"
+    },
+    "longitude": {
+      "maximum": 180,
+      "minimum": -180,
+      "title": "Longitude",
+      "type": "number"
+    },
+    "pitch_deg": {
+      "default": 0.0,
+      "maximum": 45,
+      "minimum": 0,
+      "title": "Pitch Deg",
+      "type": "number"
+    },
+    "source_crs": {
+      "default": "EPSG:26912",
+      "pattern": "^EPSG:\\d+$",
+      "title": "Source Crs",
+      "type": "string"
+    },
+    "width_px": {
+      "default": 1024,
+      "maximum": 8192,
+      "minimum": 128,
+      "title": "Width Px",
+      "type": "integer"
+    },
+    "yaw_deg": {
+      "default": 0.0,
+      "maximum": 180,
+      "minimum": -180,
+      "title": "Yaw Deg",
+      "type": "number"
+    }
+  },
+  "required": [
+    "longitude",
+    "latitude",
+    "altitude_agl_m"
+  ],
+  "title": "CameraSpec",
+  "type": "object"
+}

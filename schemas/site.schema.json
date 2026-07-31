@@ -1,0 +1,183 @@
+{
+  "additionalProperties": false,
+  "description": "One independent geographic unit and its local source paths.\n\nThe site is the unit of independence: every view rendered from it stays in\nthe site's split.",
+  "properties": {
+    "case_type": {
+      "enum": [
+        "positive",
+        "negative",
+        "extinction"
+      ],
+      "title": "Case Type",
+      "type": "string"
+    },
+    "dem_path": {
+      "anyOf": [
+        {
+          "format": "path",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Dem Path"
+    },
+    "detector_score_paths": {
+      "additionalProperties": {
+        "format": "path",
+        "type": "string"
+      },
+      "propertyNames": {
+        "enum": [
+          "water",
+          "road",
+          "field"
+        ]
+      },
+      "title": "Detector Score Paths",
+      "type": "object"
+    },
+    "feature_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Feature Ids",
+      "type": "array"
+    },
+    "group": {
+      "enum": [
+        "flight_corridor",
+        "regional_ood",
+        "cross_biome"
+      ],
+      "title": "Group",
+      "type": "string"
+    },
+    "imagery_date": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "title": "Imagery Date",
+      "type": "string"
+    },
+    "imagery_path": {
+      "format": "path",
+      "title": "Imagery Path",
+      "type": "string"
+    },
+    "label_date": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "title": "Label Date",
+      "type": "string"
+    },
+    "latitude": {
+      "maximum": 90,
+      "minimum": -90,
+      "title": "Latitude",
+      "type": "number"
+    },
+    "longitude": {
+      "maximum": 180,
+      "minimum": -180,
+      "title": "Longitude",
+      "type": "number"
+    },
+    "native_resolution_m": {
+      "exclusiveMinimum": 0,
+      "title": "Native Resolution M",
+      "type": "number"
+    },
+    "primary_mask_paths": {
+      "additionalProperties": {
+        "format": "path",
+        "type": "string"
+      },
+      "propertyNames": {
+        "enum": [
+          "water",
+          "road",
+          "field"
+        ]
+      },
+      "title": "Primary Mask Paths",
+      "type": "object"
+    },
+    "secondary_mask_paths": {
+      "additionalProperties": {
+        "format": "path",
+        "type": "string"
+      },
+      "propertyNames": {
+        "enum": [
+          "water",
+          "road",
+          "field"
+        ]
+      },
+      "title": "Secondary Mask Paths",
+      "type": "object"
+    },
+    "site_id": {
+      "pattern": "^site_\\d{4,}$",
+      "title": "Site Id",
+      "type": "string"
+    },
+    "source_manifest_path": {
+      "format": "path",
+      "title": "Source Manifest Path",
+      "type": "string"
+    },
+    "source_tile_ids": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Source Tile Ids",
+      "type": "array"
+    },
+    "split": {
+      "anyOf": [
+        {
+          "enum": [
+            "development",
+            "validation",
+            "test"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Split"
+    },
+    "target_class": {
+      "enum": [
+        "water",
+        "road",
+        "field"
+      ],
+      "title": "Target Class",
+      "type": "string"
+    }
+  },
+  "required": [
+    "site_id",
+    "group",
+    "target_class",
+    "case_type",
+    "longitude",
+    "latitude",
+    "imagery_path",
+    "primary_mask_paths",
+    "secondary_mask_paths",
+    "source_manifest_path",
+    "source_tile_ids",
+    "imagery_date",
+    "label_date",
+    "native_resolution_m"
+  ],
+  "title": "SiteSpec",
+  "type": "object"
+}
