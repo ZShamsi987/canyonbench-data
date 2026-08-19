@@ -1,0 +1,187 @@
+{
+  "$defs": {
+    "RegionCovariates": {
+      "additionalProperties": false,
+      "description": "Region covariates on which a matched distractor is balanced against the target.",
+      "properties": {
+        "area_px": {
+          "minimum": 0,
+          "title": "Area Px",
+          "type": "integer"
+        },
+        "boundary_complexity": {
+          "minimum": 0,
+          "title": "Boundary Complexity",
+          "type": "number"
+        },
+        "centre_distance": {
+          "minimum": 0,
+          "title": "Centre Distance",
+          "type": "number"
+        },
+        "edge_density": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Edge Density",
+          "type": "number"
+        },
+        "mean_brightness": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Mean Brightness",
+          "type": "number"
+        },
+        "mean_depth": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mean Depth"
+        },
+        "texture_energy": {
+          "minimum": 0,
+          "title": "Texture Energy",
+          "type": "number"
+        }
+      },
+      "required": [
+        "area_px",
+        "texture_energy",
+        "edge_density",
+        "mean_brightness",
+        "centre_distance",
+        "boundary_complexity"
+      ],
+      "title": "RegionCovariates",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One edited image and the covariate balance between its target and control regions.\n\n``standardized_mean_differences`` holds the SMD of each covariate between\nthe target and its matched distractor.",
+  "properties": {
+    "accepted": {
+      "default": true,
+      "title": "Accepted",
+      "type": "boolean"
+    },
+    "artifact_score": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Artifact Score"
+    },
+    "control_covariates": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RegionCovariates"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "fraction": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Fraction",
+      "type": "number"
+    },
+    "image_path": {
+      "format": "path",
+      "title": "Image Path",
+      "type": "string"
+    },
+    "image_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Image Sha256",
+      "type": "string"
+    },
+    "operator": {
+      "enum": [
+        "blur",
+        "texture",
+        "frequency",
+        "inpaint"
+      ],
+      "title": "Operator",
+      "type": "string"
+    },
+    "region_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Region Sha256",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "4.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sequence": {
+      "enum": [
+        "screening",
+        "oracle_deletion",
+        "distractor_deletion",
+        "self_deletion",
+        "self_sufficiency",
+        "random_control",
+        "texture_control",
+        "false_premise",
+        "cave",
+        "baseline",
+        "synthetic_positive_control"
+      ],
+      "title": "Sequence",
+      "type": "string"
+    },
+    "standardized_mean_differences": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Standardized Mean Differences",
+      "type": "object"
+    },
+    "target_class": {
+      "enum": [
+        "water",
+        "road",
+        "field"
+      ],
+      "title": "Target Class",
+      "type": "string"
+    },
+    "target_covariates": {
+      "$ref": "#/$defs/RegionCovariates"
+    },
+    "view_id": {
+      "title": "View Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "view_id",
+    "sequence",
+    "operator",
+    "fraction",
+    "target_class",
+    "image_path",
+    "image_sha256",
+    "region_sha256",
+    "target_covariates"
+  ],
+  "title": "InterventionRecord",
+  "type": "object"
+}

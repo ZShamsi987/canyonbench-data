@@ -1,0 +1,352 @@
+{
+  "$defs": {
+    "TraceRequest": {
+      "additionalProperties": false,
+      "description": "One model query: image, prompt, grid, cell budget, and any intervention.\n\n``request_id`` is the content hash that keys the append-only prediction log.",
+      "properties": {
+        "baseline_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "no_image",
+                "blank",
+                "shuffled",
+                "unrelated",
+                "always_yes",
+                "always_no",
+                "base_rate",
+                "geographic_prior"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baseline Kind"
+        },
+        "cave_stage": {
+          "anyOf": [
+            {
+              "enum": [
+                "initial",
+                "necessity",
+                "sufficiency",
+                "nuisance"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cave Stage"
+        },
+        "cell_budget": {
+          "default": 6,
+          "enum": [
+            3,
+            6,
+            10
+          ],
+          "title": "Cell Budget",
+          "type": "integer"
+        },
+        "grid_size": {
+          "default": 6,
+          "enum": [
+            4,
+            6,
+            8
+          ],
+          "title": "Grid Size",
+          "type": "integer"
+        },
+        "image_path": {
+          "format": "path",
+          "title": "Image Path",
+          "type": "string"
+        },
+        "image_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Image Sha256"
+        },
+        "intervention_fraction": {
+          "default": 0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Intervention Fraction",
+          "type": "number"
+        },
+        "intervention_operator": {
+          "anyOf": [
+            {
+              "enum": [
+                "blur",
+                "texture",
+                "frequency",
+                "inpaint"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Intervention Operator"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "prompt_id": {
+          "title": "Prompt Id",
+          "type": "string"
+        },
+        "request_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "sequence": {
+          "enum": [
+            "screening",
+            "oracle_deletion",
+            "distractor_deletion",
+            "self_deletion",
+            "self_sufficiency",
+            "random_control",
+            "texture_control",
+            "false_premise",
+            "cave",
+            "baseline",
+            "synthetic_positive_control"
+          ],
+          "title": "Sequence",
+          "type": "string"
+        },
+        "site_id": {
+          "title": "Site Id",
+          "type": "string"
+        },
+        "synthetic_apparent_width_px": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Synthetic Apparent Width Px"
+        },
+        "target_class": {
+          "enum": [
+            "water",
+            "road",
+            "field"
+          ],
+          "title": "Target Class",
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ],
+          "title": "Tier",
+          "type": "string"
+        },
+        "view_id": {
+          "title": "View Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_id",
+        "tier",
+        "sequence",
+        "model",
+        "site_id",
+        "view_id",
+        "target_class",
+        "prompt_id",
+        "image_path"
+      ],
+      "title": "TraceRequest",
+      "type": "object"
+    },
+    "TraceResponse": {
+      "additionalProperties": false,
+      "description": "Black-box structured response required by every model.",
+      "properties": {
+        "answer": {
+          "enum": [
+            "yes",
+            "no",
+            "abstain"
+          ],
+          "title": "Answer",
+          "type": "string"
+        },
+        "cell_ranking": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Cell Ranking",
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "integer"
+        },
+        "evidence_cells": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Evidence Cells",
+          "type": "array"
+        }
+      },
+      "required": [
+        "answer",
+        "confidence",
+        "evidence_cells",
+        "cell_ranking"
+      ],
+      "title": "TraceResponse",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One logged model call and its outcome.\n\n``response`` is None on a format failure, when ``raw_response`` keeps the\nunparsed output.",
+  "properties": {
+    "attempts": {
+      "maximum": 4,
+      "minimum": 0,
+      "title": "Attempts",
+      "type": "integer"
+    },
+    "cache_hit": {
+      "default": false,
+      "title": "Cache Hit",
+      "type": "boolean"
+    },
+    "cost_usd": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Cost Usd",
+      "type": "number"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error"
+    },
+    "finish_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Finish Reason"
+    },
+    "format_failure": {
+      "title": "Format Failure",
+      "type": "boolean"
+    },
+    "input_tokens": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Input Tokens",
+      "type": "integer"
+    },
+    "latency_s": {
+      "minimum": 0,
+      "title": "Latency S",
+      "type": "number"
+    },
+    "output_tokens": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Output Tokens",
+      "type": "integer"
+    },
+    "provider_request_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provider Request Id"
+    },
+    "raw_response": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Raw Response"
+    },
+    "request": {
+      "$ref": "#/$defs/TraceRequest"
+    },
+    "response": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TraceResponse"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "request",
+    "response",
+    "raw_response",
+    "format_failure",
+    "attempts",
+    "latency_s"
+  ],
+  "title": "TracePrediction",
+  "type": "object"
+}

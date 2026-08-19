@@ -1,0 +1,148 @@
+{
+  "additionalProperties": false,
+  "description": "Machine-readable outcome of automatic gates G1 through G4.",
+  "properties": {
+    "accepted": {
+      "title": "Accepted",
+      "type": "boolean"
+    },
+    "boundary_distance_px": {
+      "minimum": 0,
+      "title": "Boundary Distance Px",
+      "type": "number"
+    },
+    "case_type": {
+      "enum": [
+        "positive",
+        "negative",
+        "extinction"
+      ],
+      "title": "Case Type",
+      "type": "string"
+    },
+    "component_count": {
+      "minimum": 0,
+      "title": "Component Count",
+      "type": "integer"
+    },
+    "consensus_within_tolerance": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Consensus Within Tolerance",
+      "type": "number"
+    },
+    "date_gap_days": {
+      "minimum": 0,
+      "title": "Date Gap Days",
+      "type": "integer"
+    },
+    "extinction": {
+      "title": "Extinction",
+      "type": "boolean"
+    },
+    "feature": {
+      "enum": [
+        "water",
+        "road",
+        "field"
+      ],
+      "title": "Feature",
+      "type": "string"
+    },
+    "g1_time_alignment": {
+      "title": "G1 Time Alignment",
+      "type": "boolean"
+    },
+    "g2_consensus": {
+      "title": "G2 Consensus",
+      "type": "boolean"
+    },
+    "g3_resolvable_or_extinction": {
+      "title": "G3 Resolvable Or Extinction",
+      "type": "boolean"
+    },
+    "g4_detector_pass": {
+      "title": "G4 Detector Pass",
+      "type": "boolean"
+    },
+    "interior_distance_px": {
+      "default": 0.0,
+      "minimum": 0,
+      "title": "Interior Distance Px",
+      "type": "number"
+    },
+    "local_contrast": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Local Contrast",
+      "type": "number"
+    },
+    "maximum_date_gap_days": {
+      "minimum": 0,
+      "title": "Maximum Date Gap Days",
+      "type": "integer"
+    },
+    "median_width_px": {
+      "minimum": 0,
+      "title": "Median Width Px",
+      "type": "number"
+    },
+    "minimum_width_px": {
+      "minimum": 0,
+      "title": "Minimum Width Px",
+      "type": "number"
+    },
+    "negative_buffer_clear": {
+      "title": "Negative Buffer Clear",
+      "type": "boolean"
+    },
+    "occlusion_fraction": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Occlusion Fraction",
+      "type": "number"
+    },
+    "primary_secondary_iou": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Primary Secondary Iou",
+      "type": "number"
+    },
+    "reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Reasons",
+      "type": "array"
+    },
+    "site_id": {
+      "pattern": "^site_\\d{4,}$",
+      "title": "Site Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "site_id",
+    "feature",
+    "case_type",
+    "g1_time_alignment",
+    "date_gap_days",
+    "maximum_date_gap_days",
+    "g2_consensus",
+    "primary_secondary_iou",
+    "consensus_within_tolerance",
+    "negative_buffer_clear",
+    "g3_resolvable_or_extinction",
+    "minimum_width_px",
+    "median_width_px",
+    "component_count",
+    "boundary_distance_px",
+    "local_contrast",
+    "occlusion_fraction",
+    "extinction",
+    "g4_detector_pass",
+    "accepted"
+  ],
+  "title": "GateResult",
+  "type": "object"
+}

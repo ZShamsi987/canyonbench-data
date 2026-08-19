@@ -1,0 +1,482 @@
+{
+  "$defs": {
+    "AdapterConfig": {
+      "additionalProperties": false,
+      "description": "How to reach a model.\n\n``kind`` selects the adapter class in ``canyonbench.eval.adapters``.\n``api_key_env`` names the environment variable that holds the key; the\nkey itself never appears in a config file.",
+      "properties": {
+        "api_key_env": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Api Key Env"
+        },
+        "base_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Base Url"
+        },
+        "kind": {
+          "default": "openai_compatible",
+          "enum": [
+            "openai_compatible",
+            "http_detector",
+            "fixture"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "max_retries": {
+          "default": 3,
+          "maximum": 10,
+          "minimum": 0,
+          "title": "Max Retries",
+          "type": "integer"
+        },
+        "timeout_s": {
+          "default": 120,
+          "exclusiveMinimum": 0,
+          "title": "Timeout S",
+          "type": "number"
+        }
+      },
+      "title": "AdapterConfig",
+      "type": "object"
+    },
+    "BudgetConfig": {
+      "additionalProperties": false,
+      "description": "Run-wide request and cost caps, and the token rates used to price calls.",
+      "properties": {
+        "input_per_million_usd": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Input Per Million Usd",
+          "type": "number"
+        },
+        "max_cost_usd": {
+          "minimum": 0,
+          "title": "Max Cost Usd",
+          "type": "number"
+        },
+        "max_requests": {
+          "exclusiveMinimum": 0,
+          "title": "Max Requests",
+          "type": "integer"
+        },
+        "output_per_million_usd": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Output Per Million Usd",
+          "type": "number"
+        }
+      },
+      "required": [
+        "max_requests",
+        "max_cost_usd"
+      ],
+      "title": "BudgetConfig",
+      "type": "object"
+    },
+    "InterventionConfig": {
+      "additionalProperties": false,
+      "description": "Registered intervention operators, deletion schedule, and distractor matching.",
+      "properties": {
+        "feather_px": {
+          "default": 5,
+          "minimum": 0,
+          "title": "Feather Px",
+          "type": "integer"
+        },
+        "fractions": {
+          "default": [
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "items": {
+            "type": "number"
+          },
+          "title": "Fractions",
+          "type": "array"
+        },
+        "maximum_match_smd": {
+          "default": 0.25,
+          "exclusiveMinimum": 0,
+          "title": "Maximum Match Smd",
+          "type": "number"
+        },
+        "operators": {
+          "default": [
+            "blur",
+            "texture",
+            "frequency",
+            "inpaint"
+          ],
+          "items": {
+            "enum": [
+              "blur",
+              "texture",
+              "frequency",
+              "inpaint"
+            ],
+            "type": "string"
+          },
+          "title": "Operators",
+          "type": "array"
+        },
+        "random_candidates": {
+          "default": 256,
+          "minimum": 10,
+          "title": "Random Candidates",
+          "type": "integer"
+        },
+        "seed": {
+          "default": 2026,
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "title": "InterventionConfig",
+      "type": "object"
+    },
+    "ModelConfig": {
+      "additionalProperties": false,
+      "description": "One model in a run roster, with its adapter, decoding settings, and pricing.\n\nPricing is optional, but input and output rates must be given together.",
+      "properties": {
+        "adapter": {
+          "$ref": "#/$defs/AdapterConfig"
+        },
+        "benchmark_role": {
+          "anyOf": [
+            {
+              "enum": [
+                "proprietary",
+                "open_weight",
+                "remote_sensing",
+                "detector",
+                "fixture"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Benchmark Role"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "image_max_side": {
+          "default": 1536,
+          "minimum": 128,
+          "title": "Image Max Side",
+          "type": "integer"
+        },
+        "input_per_million_usd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Per Million Usd"
+        },
+        "max_tokens": {
+          "default": 512,
+          "minimum": 1,
+          "title": "Max Tokens",
+          "type": "integer"
+        },
+        "metered": {
+          "default": true,
+          "title": "Metered",
+          "type": "boolean"
+        },
+        "output_per_million_usd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Per Million Usd"
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider"
+        },
+        "served_model_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Served Model Id"
+        },
+        "supports_json_schema": {
+          "default": true,
+          "title": "Supports Json Schema",
+          "type": "boolean"
+        },
+        "supports_pointing": {
+          "default": false,
+          "title": "Supports Pointing",
+          "type": "boolean"
+        },
+        "temperature": {
+          "default": 0,
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Temperature",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "adapter"
+      ],
+      "title": "ModelConfig",
+      "type": "object"
+    },
+    "TraceProtocolConfig": {
+      "additionalProperties": false,
+      "description": "Registered query protocol: grid sizes, cell budgets, tier sizes, and Tier B operators.",
+      "properties": {
+        "causal_core_views": {
+          "default": 160,
+          "title": "Causal Core Views",
+          "type": "integer"
+        },
+        "causal_operators": {
+          "default": [
+            "blur",
+            "texture",
+            "frequency"
+          ],
+          "items": {
+            "enum": [
+              "blur",
+              "texture",
+              "frequency",
+              "inpaint"
+            ],
+            "type": "string"
+          },
+          "title": "Causal Operators",
+          "type": "array"
+        },
+        "cell_budgets": {
+          "default": [
+            3,
+            6,
+            10
+          ],
+          "items": {
+            "type": "integer"
+          },
+          "title": "Cell Budgets",
+          "type": "array"
+        },
+        "grid_sizes": {
+          "default": [
+            4,
+            6,
+            8
+          ],
+          "items": {
+            "type": "integer"
+          },
+          "title": "Grid Sizes",
+          "type": "array"
+        },
+        "metered_causal_operators": {
+          "default": [
+            "blur"
+          ],
+          "items": {
+            "enum": [
+              "blur",
+              "texture",
+              "frequency",
+              "inpaint"
+            ],
+            "type": "string"
+          },
+          "title": "Metered Causal Operators",
+          "type": "array"
+        },
+        "operator_agreement_views": {
+          "default": 40,
+          "minimum": 0,
+          "title": "Operator Agreement Views",
+          "type": "integer"
+        },
+        "parse_retries": {
+          "default": 3,
+          "maximum": 10,
+          "minimum": 0,
+          "title": "Parse Retries",
+          "type": "integer"
+        },
+        "prompt_cave_views": {
+          "default": 120,
+          "title": "Prompt Cave Views",
+          "type": "integer"
+        },
+        "robustness_views": {
+          "default": 80,
+          "title": "Robustness Views",
+          "type": "integer"
+        },
+        "screening_views": {
+          "default": 960,
+          "title": "Screening Views",
+          "type": "integer"
+        },
+        "seed": {
+          "default": 2026,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "sensitivity_on_metered_models": {
+          "default": false,
+          "title": "Sensitivity On Metered Models",
+          "type": "boolean"
+        }
+      },
+      "title": "TraceProtocolConfig",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One trace run: dataset, model roster, budget caps, tiers, and protocol.",
+  "properties": {
+    "analyses": {
+      "default": [
+        "main"
+      ],
+      "items": {
+        "enum": [
+          "main",
+          "sensitivity",
+          "inpainting"
+        ],
+        "type": "string"
+      },
+      "title": "Analyses",
+      "type": "array"
+    },
+    "budget": {
+      "$ref": "#/$defs/BudgetConfig"
+    },
+    "dataset_dir": {
+      "format": "path",
+      "title": "Dataset Dir",
+      "type": "string"
+    },
+    "enforce_model_roster": {
+      "default": true,
+      "title": "Enforce Model Roster",
+      "type": "boolean"
+    },
+    "fixture_responses": {
+      "anyOf": [
+        {
+          "format": "path",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fixture Responses"
+    },
+    "interventions": {
+      "$ref": "#/$defs/InterventionConfig"
+    },
+    "models": {
+      "items": {
+        "$ref": "#/$defs/ModelConfig"
+      },
+      "minItems": 1,
+      "title": "Models",
+      "type": "array"
+    },
+    "output_dir": {
+      "format": "path",
+      "title": "Output Dir",
+      "type": "string"
+    },
+    "prompt_file": {
+      "format": "path",
+      "title": "Prompt File",
+      "type": "string"
+    },
+    "protocol": {
+      "$ref": "#/$defs/TraceProtocolConfig"
+    },
+    "tiers": {
+      "default": [
+        "A",
+        "B",
+        "C"
+      ],
+      "items": {
+        "enum": [
+          "A",
+          "B",
+          "C"
+        ],
+        "type": "string"
+      },
+      "title": "Tiers",
+      "type": "array"
+    }
+  },
+  "required": [
+    "dataset_dir",
+    "output_dir",
+    "prompt_file",
+    "models",
+    "budget"
+  ],
+  "title": "TraceRunConfig",
+  "type": "object"
+}
