@@ -1,0 +1,123 @@
+{
+  "$defs": {
+    "CaveDecision": {
+      "additionalProperties": false,
+      "description": "CAVE's verdict on one initial answer, with necessity, sufficiency, and nuisance scores.",
+      "properties": {
+        "accepted": {
+          "title": "Accepted",
+          "type": "boolean"
+        },
+        "answer": {
+          "enum": [
+            "yes",
+            "no",
+            "abstain"
+          ],
+          "title": "Answer",
+          "type": "string"
+        },
+        "calls_used": {
+          "default": 4,
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Calls Used",
+          "type": "integer"
+        },
+        "necessity": {
+          "maximum": 1,
+          "minimum": -1,
+          "title": "Necessity",
+          "type": "number"
+        },
+        "nuisance": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Nuisance",
+          "type": "number"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "request_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "sufficiency": {
+          "maximum": 1,
+          "minimum": -1,
+          "title": "Sufficiency",
+          "type": "number"
+        }
+      },
+      "required": [
+        "request_id",
+        "answer",
+        "accepted",
+        "necessity",
+        "sufficiency",
+        "nuisance",
+        "reason"
+      ],
+      "title": "CaveDecision",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One CAVE decision with all checks or with a single check enabled.",
+  "properties": {
+    "decision": {
+      "$ref": "#/$defs/CaveDecision"
+    },
+    "model": {
+      "title": "Model",
+      "type": "string"
+    },
+    "prompt_id": {
+      "title": "Prompt Id",
+      "type": "string"
+    },
+    "site_id": {
+      "pattern": "^site_\\d{4,}$",
+      "title": "Site Id",
+      "type": "string"
+    },
+    "split": {
+      "enum": [
+        "development",
+        "validation",
+        "test"
+      ],
+      "title": "Split",
+      "type": "string"
+    },
+    "variant": {
+      "enum": [
+        "full",
+        "necessity_only",
+        "sufficiency_only",
+        "nuisance_only"
+      ],
+      "title": "Variant",
+      "type": "string"
+    },
+    "view_id": {
+      "pattern": "^view_[a-z0-9_]+$",
+      "title": "View Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "model",
+    "site_id",
+    "view_id",
+    "split",
+    "prompt_id",
+    "variant",
+    "decision"
+  ],
+  "title": "CaveAblationRecord",
+  "type": "object"
+}

@@ -1,0 +1,64 @@
+{
+  "additionalProperties": false,
+  "description": "CAVE's verdict on one initial answer, with necessity, sufficiency, and nuisance scores.",
+  "properties": {
+    "accepted": {
+      "title": "Accepted",
+      "type": "boolean"
+    },
+    "answer": {
+      "enum": [
+        "yes",
+        "no",
+        "abstain"
+      ],
+      "title": "Answer",
+      "type": "string"
+    },
+    "calls_used": {
+      "default": 4,
+      "maximum": 4,
+      "minimum": 1,
+      "title": "Calls Used",
+      "type": "integer"
+    },
+    "necessity": {
+      "maximum": 1,
+      "minimum": -1,
+      "title": "Necessity",
+      "type": "number"
+    },
+    "nuisance": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Nuisance",
+      "type": "number"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "request_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "sufficiency": {
+      "maximum": 1,
+      "minimum": -1,
+      "title": "Sufficiency",
+      "type": "number"
+    }
+  },
+  "required": [
+    "request_id",
+    "answer",
+    "accepted",
+    "necessity",
+    "sufficiency",
+    "nuisance",
+    "reason"
+  ],
+  "title": "CaveDecision",
+  "type": "object"
+}

@@ -1,0 +1,141 @@
+{
+  "$defs": {
+    "CaveThresholds": {
+      "additionalProperties": false,
+      "description": "CAVE acceptance thresholds, tuned on the development split only.",
+      "properties": {
+        "confidence_min": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Confidence Min",
+          "type": "integer"
+        },
+        "necessity_min": {
+          "maximum": 1,
+          "minimum": -1,
+          "title": "Necessity Min",
+          "type": "number"
+        },
+        "nuisance_max": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Nuisance Max",
+          "type": "number"
+        },
+        "sufficiency_min": {
+          "maximum": 1,
+          "minimum": -1,
+          "title": "Sufficiency Min",
+          "type": "number"
+        },
+        "tuned_split": {
+          "const": "development",
+          "default": "development",
+          "title": "Tuned Split",
+          "type": "string"
+        }
+      },
+      "required": [
+        "necessity_min",
+        "sufficiency_min",
+        "nuisance_max",
+        "confidence_min"
+      ],
+      "title": "CaveThresholds",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Development-split performance and cost of one CAVE threshold setting.",
+  "properties": {
+    "abstention_rate": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Abstention Rate",
+      "type": "number"
+    },
+    "balanced_accuracy": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Balanced Accuracy",
+      "type": "number"
+    },
+    "calls_per_answered_case": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Calls Per Answered Case"
+    },
+    "coverage": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Coverage",
+      "type": "number"
+    },
+    "false_negative_rate": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "False Negative Rate"
+    },
+    "false_positive_rate": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "False Positive Rate"
+    },
+    "mean_calls_per_initial": {
+      "maximum": 4,
+      "minimum": 1,
+      "title": "Mean Calls Per Initial",
+      "type": "number"
+    },
+    "n_answered": {
+      "minimum": 0,
+      "title": "N Answered",
+      "type": "integer"
+    },
+    "n_cases": {
+      "minimum": 1,
+      "title": "N Cases",
+      "type": "integer"
+    },
+    "thresholds": {
+      "$ref": "#/$defs/CaveThresholds"
+    }
+  },
+  "required": [
+    "thresholds",
+    "balanced_accuracy",
+    "coverage",
+    "abstention_rate",
+    "mean_calls_per_initial",
+    "n_cases",
+    "n_answered"
+  ],
+  "title": "CaveFrontierPoint",
+  "type": "object"
+}

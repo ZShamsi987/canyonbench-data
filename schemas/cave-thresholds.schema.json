@@ -1,0 +1,44 @@
+{
+  "additionalProperties": false,
+  "description": "CAVE acceptance thresholds, tuned on the development split only.",
+  "properties": {
+    "confidence_min": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Confidence Min",
+      "type": "integer"
+    },
+    "necessity_min": {
+      "maximum": 1,
+      "minimum": -1,
+      "title": "Necessity Min",
+      "type": "number"
+    },
+    "nuisance_max": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Nuisance Max",
+      "type": "number"
+    },
+    "sufficiency_min": {
+      "maximum": 1,
+      "minimum": -1,
+      "title": "Sufficiency Min",
+      "type": "number"
+    },
+    "tuned_split": {
+      "const": "development",
+      "default": "development",
+      "title": "Tuned Split",
+      "type": "string"
+    }
+  },
+  "required": [
+    "necessity_min",
+    "sufficiency_min",
+    "nuisance_max",
+    "confidence_min"
+  ],
+  "title": "CaveThresholds",
+  "type": "object"
+}
