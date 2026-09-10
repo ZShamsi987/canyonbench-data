@@ -1,0 +1,139 @@
+{
+  "additionalProperties": false,
+  "description": "Frozen hypotheses, endpoints, exclusions, and analysis choices.",
+  "properties": {
+    "ablations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Ablations",
+      "type": "array"
+    },
+    "alpha": {
+      "default": 0.05,
+      "exclusiveMaximum": 1,
+      "exclusiveMinimum": 0,
+      "title": "Alpha",
+      "type": "number"
+    },
+    "claims": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Claims",
+      "type": "object"
+    },
+    "descope_ladder": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Descope Ladder",
+      "type": "array"
+    },
+    "exclusion_rules": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Exclusion Rules",
+      "type": "array"
+    },
+    "frozen_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Frozen At"
+    },
+    "hypotheses": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Hypotheses",
+      "type": "object"
+    },
+    "kill_criteria": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Kill Criteria",
+      "type": "object"
+    },
+    "model_roster_rules": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Model Roster Rules",
+      "type": "array"
+    },
+    "multiplicity_method": {
+      "const": "benjamini_hochberg",
+      "default": "benjamini_hochberg",
+      "title": "Multiplicity Method",
+      "type": "string"
+    },
+    "notes": {
+      "additionalProperties": true,
+      "title": "Notes",
+      "type": "object"
+    },
+    "outcome_matrix": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "propertyNames": {
+          "enum": [
+            "confirmed",
+            "not_confirmed"
+          ]
+        },
+        "type": "object"
+      },
+      "title": "Outcome Matrix",
+      "type": "object"
+    },
+    "primary_endpoints": {
+      "items": {
+        "enum": [
+          "macro_fpr",
+          "ocrs",
+          "efs"
+        ],
+        "type": "string"
+      },
+      "title": "Primary Endpoints",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": "4.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "secondary_endpoints": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Secondary Endpoints",
+      "type": "array"
+    }
+  },
+  "required": [
+    "claims",
+    "hypotheses",
+    "primary_endpoints",
+    "secondary_endpoints",
+    "exclusion_rules",
+    "ablations",
+    "model_roster_rules",
+    "outcome_matrix",
+    "kill_criteria",
+    "descope_ladder"
+  ],
+  "title": "PreregistrationConfig",
+  "type": "object"
+}
