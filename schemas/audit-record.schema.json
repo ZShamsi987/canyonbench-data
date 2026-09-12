@@ -1,0 +1,65 @@
+{
+  "additionalProperties": false,
+  "description": "One human auditor's judgement of one view.",
+  "properties": {
+    "auditor": {
+      "maxLength": 32,
+      "minLength": 1,
+      "title": "Auditor",
+      "type": "string"
+    },
+    "feature_resolvable": {
+      "title": "Feature Resolvable",
+      "type": "boolean"
+    },
+    "notes": {
+      "default": "",
+      "maxLength": 2000,
+      "title": "Notes",
+      "type": "string"
+    },
+    "obvious_edit_artifact": {
+      "title": "Obvious Edit Artifact",
+      "type": "boolean"
+    },
+    "overlay_aligned": {
+      "title": "Overlay Aligned",
+      "type": "boolean"
+    },
+    "site": {
+      "pattern": "^site_\\d{4,}$",
+      "title": "Site",
+      "type": "string"
+    },
+    "source_mismatch": {
+      "title": "Source Mismatch",
+      "type": "boolean"
+    },
+    "target_class": {
+      "enum": [
+        "water",
+        "road",
+        "field"
+      ],
+      "title": "Target Class",
+      "type": "string"
+    },
+    "view": {
+      "pattern": "^view_[a-z0-9_]+$",
+      "title": "View",
+      "type": "string"
+    }
+  },
+  "required": [
+    "site",
+    "view",
+    "target_class",
+    "auditor",
+    "overlay_aligned",
+    "feature_resolvable",
+    "obvious_edit_artifact",
+    "source_mismatch"
+  ],
+  "title": "AuditRecord",
+  "type": "object"
+}
