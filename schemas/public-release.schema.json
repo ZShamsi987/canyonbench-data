@@ -1,0 +1,102 @@
+{
+  "$defs": {
+    "ReleaseFile": {
+      "additionalProperties": false,
+      "description": "One file of a public release, with its hash and size.",
+      "properties": {
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "size_bytes"
+      ],
+      "title": "ReleaseFile",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Manifest of the public development and validation release, without test coordinates.",
+  "properties": {
+    "files": {
+      "items": {
+        "$ref": "#/$defs/ReleaseFile"
+      },
+      "minItems": 1,
+      "title": "Files",
+      "type": "array"
+    },
+    "input_dataset_manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Input Dataset Manifest Sha256",
+      "type": "string"
+    },
+    "input_index_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Input Index Sha256",
+      "type": "string"
+    },
+    "release_type": {
+      "const": "public_development",
+      "default": "public_development",
+      "title": "Release Type",
+      "type": "string"
+    },
+    "reserved_test_coordinates_included": {
+      "const": false,
+      "default": false,
+      "title": "Reserved Test Coordinates Included",
+      "type": "boolean"
+    },
+    "schema_version": {
+      "default": "4.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "site_count": {
+      "minimum": 1,
+      "title": "Site Count",
+      "type": "integer"
+    },
+    "splits": {
+      "items": {
+        "enum": [
+          "development",
+          "validation"
+        ],
+        "type": "string"
+      },
+      "title": "Splits",
+      "type": "array"
+    },
+    "view_count": {
+      "minimum": 1,
+      "title": "View Count",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "splits",
+    "site_count",
+    "view_count",
+    "input_index_sha256",
+    "input_dataset_manifest_sha256",
+    "files"
+  ],
+  "title": "PublicReleaseManifest",
+  "type": "object"
+}

@@ -1,0 +1,97 @@
+{
+  "$defs": {
+    "EscrowRecord": {
+      "additionalProperties": false,
+      "description": "Opaque hash record of one reserved test image.",
+      "properties": {
+        "image_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Image Sha256",
+          "type": "string"
+        },
+        "manifest_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Manifest Sha256",
+          "type": "string"
+        },
+        "opaque_id": {
+          "pattern": "^[0-9a-f]{24}$",
+          "title": "Opaque Id",
+          "type": "string"
+        },
+        "variant": {
+          "enum": [
+            "clean",
+            "degraded"
+          ],
+          "title": "Variant",
+          "type": "string"
+        }
+      },
+      "required": [
+        "opaque_id",
+        "variant",
+        "image_sha256",
+        "manifest_sha256"
+      ],
+      "title": "EscrowRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Hash-only escrow manifest of the reserved test split.",
+  "properties": {
+    "camera_seeds_included": {
+      "const": false,
+      "default": false,
+      "title": "Camera Seeds Included",
+      "type": "boolean"
+    },
+    "coordinates_included": {
+      "const": false,
+      "default": false,
+      "title": "Coordinates Included",
+      "type": "boolean"
+    },
+    "degradation_seeds_included": {
+      "const": false,
+      "default": false,
+      "title": "Degradation Seeds Included",
+      "type": "boolean"
+    },
+    "intervention_masks_included": {
+      "const": false,
+      "default": false,
+      "title": "Intervention Masks Included",
+      "type": "boolean"
+    },
+    "record_count": {
+      "minimum": 0,
+      "title": "Record Count",
+      "type": "integer"
+    },
+    "records": {
+      "items": {
+        "$ref": "#/$defs/EscrowRecord"
+      },
+      "title": "Records",
+      "type": "array"
+    },
+    "release_type": {
+      "const": "private_test_escrow",
+      "default": "private_test_escrow",
+      "title": "Release Type",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "4.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "record_count"
+  ],
+  "title": "PrivateTestEscrowManifest",
+  "type": "object"
+}
