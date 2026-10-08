@@ -81,6 +81,19 @@
           "title": "Aliasing Risk",
           "type": "number"
         },
+        "apparent_width_px": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Apparent Width Px"
+        },
         "area_fraction": {
           "maximum": 1,
           "minimum": 0,
@@ -195,6 +208,19 @@
         "resolvable": {
           "title": "Resolvable",
           "type": "boolean"
+        },
+        "true_width_m": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "True Width M"
         }
       },
       "required": [
