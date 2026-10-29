@@ -1,0 +1,51 @@
+{
+ "region": "iowa_agriculture",
+ "bounds": [
+  -94.6,
+  41.6,
+  -93.4,
+  42.6
+ ],
+ "tries": [
+  {
+   "candidate": "candidate_9100",
+   "lon": -94.10444630566063,
+   "lat": 42.034659096302356,
+   "acquire_s": 1030.8,
+   "road_gate": false,
+   "reasons": [
+    "G2_SOURCE_DISAGREEMENT"
+   ]
+  },
+  {
+   "candidate": "candidate_9101",
+   "lon": -93.64218460927621,
+   "lat": 41.59600593092268,
+   "acquire_s": 1078.0,
+   "road_gate": false,
+   "reasons": [
+    "G2_SOURCE_DISAGREEMENT"
+   ]
+  },
+  {
+   "candidate": "candidate_9102",
+   "lon": -93.57027941409171,
+   "lat": 42.38346307233256,
+   "error": "DataValidationError: Source request failed after 3 attempts: https://overpass-api.de/api/interpreter: Server error '502 Bad Gateway' for url 'https://overpass-api.de/api/interpreter'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+  },
+  {
+   "candidate": "candidate_9103",
+   "lon": -93.41697069091458,
+   "lat": 41.723138078052116,
+   "acquire_s": 1026.7,
+   "road_gate": false,
+   "reasons": [
+    "G2_SOURCE_DISAGREEMENT"
+   ]
+  }
+ ],
+ "accepted": [],
+ "road_features": 113,
+ "candidate_pool": 113,
+ "spaced_candidates": 8
+}

@@ -1,0 +1,100 @@
+{
+ "region": "southeast_piedmont",
+ "bounds": [
+  -84.4,
+  33.2,
+  -83.2,
+  34.2
+ ],
+ "tries": [
+  {
+   "candidate": "candidate_9400",
+   "lon": -84.41182705436265,
+   "lat": 33.63106020006709,
+   "acquire_s": 67.3,
+   "road_gate": true,
+   "reasons": [],
+   "true_width_m": 12.0,
+   "imagery_crs": "EPSG:32616",
+   "rendered": true
+  },
+  {
+   "candidate": "candidate_9401",
+   "lon": -83.4231567571677,
+   "lat": 34.06126720086852,
+   "acquire_s": 585.9,
+   "road_gate": true,
+   "reasons": [],
+   "true_width_m": 12.0,
+   "imagery_crs": "EPSG:32617",
+   "rendered": true
+  },
+  {
+   "candidate": "candidate_9402",
+   "lon": -84.02274729784058,
+   "lat": 33.96761594182947,
+   "error": "DataValidationError: Source request failed after 3 attempts: https://overpass-api.de/api/interpreter: Server error '502 Bad Gateway' for url 'https://overpass-api.de/api/interpreter'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+  },
+  {
+   "candidate": "candidate_9403",
+   "lon": -83.87627299422844,
+   "lat": 33.230642831693146,
+   "acquire_s": 746.4,
+   "road_gate": false,
+   "reasons": [
+    "G2_SOURCE_DISAGREEMENT"
+   ]
+  },
+  {
+   "candidate": "candidate_9404",
+   "lon": -83.91509669275213,
+   "lat": 33.61469453855992,
+   "acquire_s": 557.4,
+   "road_gate": false,
+   "reasons": [
+    "G2_SOURCE_DISAGREEMENT"
+   ]
+  },
+  {
+   "candidate": "candidate_9405",
+   "lon": -83.86695152253175,
+   "lat": 34.22439146248678,
+   "acquire_s": 691.7,
+   "road_gate": false,
+   "reasons": [
+    "G2_SOURCE_DISAGREEMENT"
+   ]
+  },
+  {
+   "candidate": "candidate_9406",
+   "lon": -84.12133443089218,
+   "lat": 33.36332625996949,
+   "acquire_s": 671.9,
+   "road_gate": true,
+   "reasons": [],
+   "true_width_m": 11.199999809265137,
+   "imagery_crs": "EPSG:32616",
+   "rendered": true
+  },
+  {
+   "candidate": "candidate_9407",
+   "lon": -83.12994324171028,
+   "lat": 33.54923374485156,
+   "acquire_s": 622.2,
+   "road_gate": true,
+   "reasons": [],
+   "true_width_m": 11.199999809265137,
+   "imagery_crs": "EPSG:32617",
+   "rendered": true
+  }
+ ],
+ "accepted": [
+  "site_9400",
+  "site_9401",
+  "site_9406",
+  "site_9407"
+ ],
+ "road_features": 479,
+ "candidate_pool": 479,
+ "spaced_candidates": 8
+}

@@ -1,0 +1,48 @@
+{
+ "region": "louisiana_wetland",
+ "bounds": [
+  -92.0,
+  30.1,
+  -90.9,
+  31.1
+ ],
+ "tries": [
+  {
+   "candidate": "candidate_9200",
+   "lon": -91.05311861264136,
+   "lat": 30.43090134681604,
+   "acquire_s": 1001.0,
+   "road_gate": false,
+   "reasons": [
+    "G2_SOURCE_DISAGREEMENT"
+   ]
+  },
+  {
+   "candidate": "candidate_9201",
+   "lon": -91.3392646815239,
+   "lat": 30.91465371535504,
+   "acquire_s": 1463.8,
+   "road_gate": true,
+   "reasons": [],
+   "true_width_m": 11.199999809265137,
+   "imagery_crs": "EPSG:32615",
+   "rendered": true
+  },
+  {
+   "candidate": "candidate_9202",
+   "lon": -91.2737392730264,
+   "lat": 30.72063575982868,
+   "acquire_s": 1148.3,
+   "road_gate": false,
+   "reasons": [
+    "G2_SOURCE_DISAGREEMENT"
+   ]
+  }
+ ],
+ "accepted": [
+  "site_9201"
+ ],
+ "road_features": 90,
+ "candidate_pool": 90,
+ "spaced_candidates": 8
+}

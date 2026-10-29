@@ -1,0 +1,55 @@
+{
+ "region": "pnw_forest",
+ "bounds": [
+  -123.7,
+  44.0,
+  -122.6,
+  45.0
+ ],
+ "tries": [
+  {
+   "candidate": "candidate_9300",
+   "lon": -123.03679874372327,
+   "lat": 44.78778495941383,
+   "acquire_s": 1037.6,
+   "road_gate": false,
+   "reasons": [
+    "G2_SOURCE_DISAGREEMENT"
+   ]
+  },
+  {
+   "candidate": "candidate_9301",
+   "lon": -123.04523306123276,
+   "lat": 44.06355517322989,
+   "acquire_s": 1100.1,
+   "road_gate": false,
+   "reasons": [
+    "G2_SOURCE_DISAGREEMENT"
+   ]
+  },
+  {
+   "candidate": "candidate_9302",
+   "lon": -123.2980582303507,
+   "lat": 44.55501578744301,
+   "acquire_s": 1017.0,
+   "road_gate": false,
+   "reasons": [
+    "G2_SOURCE_DISAGREEMENT"
+   ]
+  },
+  {
+   "candidate": "candidate_9303",
+   "lon": -123.83864009102834,
+   "lat": 44.65772454465238,
+   "acquire_s": 1317.4,
+   "road_gate": false,
+   "reasons": [
+    "G2_SOURCE_DISAGREEMENT"
+   ]
+  }
+ ],
+ "accepted": [],
+ "road_features": 57,
+ "candidate_pool": 57,
+ "spaced_candidates": 8
+}
