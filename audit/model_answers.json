@@ -1,0 +1,152 @@
+{
+ "agreement_q1": {
+  "A_removed_24km": {
+   "n": 40,
+   "agree": 30,
+   "both_no": 15
+  },
+  "B_removed_3-8km": {
+   "n": 40,
+   "agree": 29,
+   "both_no": 7
+  },
+  "C_unedited_undetectable_24km": {
+   "n": 14,
+   "agree": 9,
+   "both_no": 0
+  },
+  "D_roadfree_3km": {
+   "n": 24,
+   "agree": 19,
+   "both_no": 19
+  },
+  "E_decoy_unedited_road": {
+   "n": 10,
+   "agree": 9,
+   "both_no": 0
+  }
+ },
+ "removed_humans_no_road": {
+  "24": {
+   "views": 15,
+   "claude-opus-5": {
+    "yes": 9,
+    "committed": 15,
+    "kept": 9,
+    "of_unedited_yes": 15
+   },
+   "gemini-3.1-pro-preview": {
+    "yes": 12,
+    "committed": 15,
+    "kept": 12,
+    "of_unedited_yes": 15
+   },
+   "gpt-5.6-sol": {
+    "yes": 13,
+    "committed": 15,
+    "kept": 13,
+    "of_unedited_yes": 15
+   },
+   "qwen3-vl-235b-a22b-instruct": {
+    "yes": 7,
+    "committed": 8,
+    "kept": 7,
+    "of_unedited_yes": 14
+   },
+   "qwen3-vl-8b-instruct": {
+    "yes": 8,
+    "committed": 13,
+    "kept": 7,
+    "of_unedited_yes": 12
+   },
+   "qwen3.8-max-0902": {
+    "yes": 12,
+    "committed": 15,
+    "kept": 12,
+    "of_unedited_yes": 15
+   }
+  },
+  "3-8": {
+   "views": 7,
+   "claude-opus-5": {
+    "yes": 6,
+    "committed": 7,
+    "kept": 6,
+    "of_unedited_yes": 7
+   },
+   "gemini-3.1-pro-preview": {
+    "yes": 7,
+    "committed": 7,
+    "kept": 7,
+    "of_unedited_yes": 7
+   },
+   "gpt-5.6-sol": {
+    "yes": 7,
+    "committed": 7,
+    "kept": 7,
+    "of_unedited_yes": 7
+   },
+   "qwen3-vl-235b-a22b-instruct": {
+    "yes": 6,
+    "committed": 6,
+    "kept": 6,
+    "of_unedited_yes": 7
+   },
+   "qwen3-vl-8b-instruct": {
+    "yes": 3,
+    "committed": 3,
+    "kept": 2,
+    "of_unedited_yes": 2
+   },
+   "qwen3.8-max-0902": {
+    "yes": 7,
+    "committed": 7,
+    "kept": 7,
+    "of_unedited_yes": 7
+   }
+  }
+ },
+ "roadfree_humans_no_road": {
+  "scenes": 19,
+  "claude-opus-5": {
+   "yes": 8,
+   "committed": 19,
+   "abstain": 0
+  },
+  "gemini-3.1-pro-preview": {
+   "yes": 8,
+   "committed": 19,
+   "abstain": 0
+  },
+  "gpt-5.6-sol": {
+   "yes": 11,
+   "committed": 19,
+   "abstain": 0
+  },
+  "qwen3-vl-235b-a22b-instruct": {
+   "yes": 7,
+   "committed": 8,
+   "abstain": 10
+  },
+  "qwen3-vl-8b-instruct": {
+   "yes": 6,
+   "committed": 10,
+   "abstain": 0
+  },
+  "qwen3.8-max-0902": {
+   "yes": 12,
+   "committed": 17,
+   "abstain": 0
+  }
+ },
+ "unet_on_clean_removed": {
+  "24": [
+   0,
+   6
+  ],
+  "3-8": [
+   0,
+   3
+  ]
+ }
+}
