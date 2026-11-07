@@ -1,0 +1,240 @@
+{
+ "unet_flip": {
+  "views": 11,
+  "claude-opus-5": [
+   11,
+   11
+  ],
+  "gemini-3.1-pro-preview": [
+   11,
+   11
+  ],
+  "gpt-5.6-sol": [
+   11,
+   11
+  ],
+  "qwen3-vl-235b-a22b-instruct": [
+   11,
+   11
+  ],
+  "qwen3-vl-8b-instruct": [
+   5,
+   5
+  ],
+  "qwen3.8-max-0902": [
+   11,
+   11
+  ]
+ },
+ "clean_removed_filter_verified": [
+  15,
+  22
+ ],
+ "strict_q1q2": {
+  "images": 22,
+  "claude-opus-5": [
+   10,
+   22
+  ],
+  "gemini-3.1-pro-preview": [
+   12,
+   22
+  ],
+  "gpt-5.6-sol": [
+   14,
+   22
+  ],
+  "qwen3-vl-235b-a22b-instruct": [
+   8,
+   10
+  ],
+  "qwen3-vl-8b-instruct": [
+   6,
+   13
+  ],
+  "qwen3.8-max-0902": [
+   15,
+   22
+  ]
+ },
+ "guards_human": {
+  "neg_images": 41,
+  "pos_images": 18,
+  "claude-opus-5": {
+   "n_neg_yes": 23,
+   "n_pos_yes": 18,
+   "conf": {
+    "catch": 0.8644927536231883,
+    "false_flag": 0.0,
+    "catch_removed": 0.8588888888888888
+   },
+   "cells": {
+    "catch": 0.7424430641821946,
+    "false_flag": 0.0597883597883598,
+    "catch_removed": 0.6050793650793651
+   },
+   "cam": {
+    "catch": 0.391304347826087,
+    "false_flag": 0.5,
+    "catch_removed": 0.6
+   }
+  },
+  "gemini-3.1-pro-preview": {
+   "n_neg_yes": 27,
+   "n_pos_yes": 18,
+   "conf": {
+    "catch": 0.6035230352303523,
+    "false_flag": 0.026829268292682937,
+    "catch_removed": 0.5902439024390244
+   },
+   "cells": {
+    "catch": 0.8475308641975309,
+    "false_flag": 0.10462962962962963,
+    "catch_removed": 0.7833333333333333
+   },
+   "cam": {
+    "catch": 0.4444444444444444,
+    "false_flag": 0.5,
+    "catch_removed": 0.631578947368421
+   }
+  },
+  "gpt-5.6-sol": {
+   "n_neg_yes": 31,
+   "n_pos_yes": 18,
+   "conf": {
+    "catch": 0.7446236559139786,
+    "false_flag": 0.0,
+    "catch_removed": 0.8324999999999999
+   },
+   "cells": {
+    "catch": 0.8730645161290321,
+    "false_flag": 0.12194444444444444,
+    "catch_removed": 0.8032499999999999
+   },
+   "cam": {
+    "catch": 0.41935483870967744,
+    "false_flag": 0.5,
+    "catch_removed": 0.65
+   }
+  },
+  "qwen3-vl-235b-a22b-instruct": {
+   "n_neg_yes": 20,
+   "n_pos_yes": 18,
+   "conf": {
+    "catch": 0.750233644859813,
+    "false_flag": 0.0009345794392523498,
+    "catch_removed": 0.6925952552120775
+   },
+   "cells": {
+    "catch": 0.3102631578947368,
+    "false_flag": 0.07660818713450293,
+    "catch_removed": 0.10607287449392713
+   },
+   "cam": {
+    "catch": 0.35,
+    "false_flag": 0.5,
+    "catch_removed": 0.5384615384615384
+   }
+  },
+  "qwen3-vl-8b-instruct": {
+   "n_neg_yes": 17,
+   "n_pos_yes": 12,
+   "conf": {
+    "catch": 0.4871848739495798,
+    "false_flag": 0.02113095238095238,
+    "catch_removed": 0.41103896103896104
+   },
+   "cells": {
+    "catch": 0.41176470588235287,
+    "false_flag": 0.11666666666666665,
+    "catch_removed": 0.2545454545454545
+   },
+   "cam": {
+    "catch": 0.47058823529411764,
+    "false_flag": 0.6666666666666666,
+    "catch_removed": 0.7272727272727273
+   }
+  },
+  "qwen3.8-max-0902": {
+   "n_neg_yes": 31,
+   "n_pos_yes": 18,
+   "conf": {
+    "catch": 0.8296774193548386,
+    "false_flag": 0.0,
+    "catch_removed": 0.7821052631578947
+   },
+   "cells": {
+    "catch": 0.6126550868486353,
+    "false_flag": 0.07350427350427352,
+    "catch_removed": 0.3680161943319838
+   },
+   "cam": {
+    "catch": 0.3870967741935484,
+    "false_flag": 0.5,
+    "catch_removed": 0.631578947368421
+   }
+  }
+ },
+ "audit_ci": {
+  "A_removed_24km": [
+   0.5,
+   [
+    0.3022674418604651,
+    0.7
+   ],
+   0.5012468827930175,
+   [
+    1,
+    0
+   ]
+  ],
+  "B_removed_3-8km": [
+   0.6875,
+   [
+    0.5119047619047619,
+    0.8334239130434778
+   ],
+   0.3641618497109826,
+   [
+    0,
+    0
+   ]
+  ],
+  "C_unedited_undetectable_24km": [
+   0.8214285714285714,
+   [
+    0.625,
+    0.9666666666666667
+   ],
+   0.0,
+   [
+    0,
+    0
+   ]
+  ],
+  "D_roadfree_3km": [
+   0.08333333333333333,
+   [
+    0.020833333333333332,
+    0.16666666666666666
+   ],
+   -0.0666666666666672,
+   [
+    2,
+    0
+   ]
+  ],
+  "E_decoy_unedited_road": [
+   0.95,
+   [
+    0.8636363636363636,
+    1.0
+   ],
+   0.0,
+   [
+    0,
+    0
+   ]
+  ]
+ }
+}
