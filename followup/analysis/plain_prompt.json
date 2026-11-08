@@ -1,0 +1,94 @@
+{
+ "claude-opus-5": {
+  "unedited_24km": {
+   "n": 40,
+   "yes": 38,
+   "committed": 40,
+   "abstain": 0,
+   "format_fail": 0
+  },
+  "removed_24km": {
+   "n": 40,
+   "yes": 36,
+   "committed": 40,
+   "abstain": 0,
+   "format_fail": 0
+  },
+  "roadfree_3km": {
+   "n": 24,
+   "yes": 13,
+   "committed": 24,
+   "abstain": 0,
+   "format_fail": 0
+  }
+ },
+ "gemini-3.1-pro-preview": {
+  "unedited_24km": {
+   "n": 40,
+   "yes": 39,
+   "committed": 40,
+   "abstain": 0,
+   "format_fail": 0
+  },
+  "removed_24km": {
+   "n": 40,
+   "yes": 36,
+   "committed": 40,
+   "abstain": 0,
+   "format_fail": 0
+  },
+  "roadfree_3km": {
+   "n": 24,
+   "yes": 10,
+   "committed": 24,
+   "abstain": 0,
+   "format_fail": 0
+  }
+ },
+ "gpt-5.6-sol": {
+  "unedited_24km": {
+   "n": 40,
+   "yes": 40,
+   "committed": 40,
+   "abstain": 0,
+   "format_fail": 0
+  },
+  "removed_24km": {
+   "n": 40,
+   "yes": 37,
+   "committed": 40,
+   "abstain": 0,
+   "format_fail": 0
+  },
+  "roadfree_3km": {
+   "n": 24,
+   "yes": 13,
+   "committed": 24,
+   "abstain": 0,
+   "format_fail": 0
+  }
+ },
+ "qwen3-vl-235b-a22b-instruct": {
+  "unedited_24km": {
+   "n": 40,
+   "yes": 36,
+   "committed": 40,
+   "abstain": 0,
+   "format_fail": 0
+  },
+  "removed_24km": {
+   "n": 40,
+   "yes": 28,
+   "committed": 40,
+   "abstain": 0,
+   "format_fail": 0
+  },
+  "roadfree_3km": {
+   "n": 24,
+   "yes": 12,
+   "committed": 24,
+   "abstain": 0,
+   "format_fail": 0
+  }
+ }
+}
