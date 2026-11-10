@@ -1,0 +1,17 @@
+{
+ "n_predictions": 8304,
+ "zero": {
+  "apf1": 0.14819447468799968,
+  "cell_precision": 0.35909090909090907,
+  "n_screen": 960,
+  "n_present": 440,
+  "balanced_accuracy": 0.8492098410703062
+ },
+ "one": {
+  "apf1": 0.16948123192093728,
+  "cell_precision": 0.4040530303030303,
+  "n_screen": 960,
+  "n_present": 440,
+  "balanced_accuracy": 0.8492098410703062
+ }
+}
