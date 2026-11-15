@@ -1,0 +1,30 @@
+{
+ "method": "Read by eye from 0.6 m NAIP crops (most recent Planetary Computer item) centred on the mapped road pixel nearest the 3 km nadir view centre (the matched-filter segment), using a ruler drawn perpendicular to the mapped line with 2 m ticks. Width = visible road surface including paved shoulders; for divided highways, one carriageway. Precision about +/-2 m. Script: experiments/followup/road_width_crops.py.",
+ "width_m": {
+  "site_0026": 19,
+  "site_0027": 15,
+  "site_0029": 14,
+  "site_0032": 12,
+  "site_0110": 14,
+  "site_0111": 12,
+  "site_0112": 10,
+  "site_0113": 11,
+  "site_0114": 11,
+  "site_0115": 17,
+  "site_0206": 11,
+  "site_0587": 21,
+  "site_0593": 13,
+  "site_0594": 12,
+  "site_0597": 21,
+  "site_0598": 14
+ },
+ "notes": {
+  "site_0026": "four-lane road with hatched median (Iowa)",
+  "site_0115": "mapped line falls on a graded unpaved corridor beside the paved highway",
+  "site_0206": "divided highway, one carriageway",
+  "site_0587": "urban arterial",
+  "site_0593": "divided highway, one carriageway",
+  "site_0597": "urban four-lane street",
+  "site_0598": "divided interstate, one carriageway"
+ }
+}
