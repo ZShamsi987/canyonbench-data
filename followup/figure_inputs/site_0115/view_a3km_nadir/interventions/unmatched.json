@@ -1,0 +1,8 @@
+{
+  "attempts": 20,
+  "maximum_match_smd": 0.25,
+  "reason": "no non-overlapping region can match the target covariates; the target occupies too much of the frame",
+  "target_class": "road",
+  "target_fraction_of_view": 0.0152,
+  "view": "view_a3km_nadir"
+}

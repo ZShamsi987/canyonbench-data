@@ -1,0 +1,251 @@
+{
+  "camera": {
+    "altitude_agl_m": 8000.0,
+    "ground_height_m": 5823.523748259237,
+    "ground_width_m": 5823.523748259237,
+    "gsd_m_per_px": 5.687034910409412,
+    "height_px": 1024,
+    "horizontal_fov_deg": 40.0,
+    "latitude": 36.6355547983522,
+    "longitude": -111.64993704743623,
+    "pitch_deg": 0.0,
+    "source_crs": "EPSG:32612",
+    "width_px": 1024,
+    "yaw_deg": 0.0
+  },
+  "depth_sha256": "3cedc71b7f2966e777ac2c024efe65365ddd5890b38e969e15d5e97f057cee6f",
+  "features": {
+    "field": {
+      "aliasing_risk": 0.1485938825669659,
+      "area_fraction": 5.435943603515625e-05,
+      "area_px": 57,
+      "boundary_distance_px": 141.0,
+      "case_type": "positive",
+      "component_count": 2,
+      "detector_mean_score": 0.0,
+      "extinction": false,
+      "grid_occupancy": {
+        "4x4": [
+          "0,2"
+        ],
+        "6x6": [
+          "0,3",
+          "1,3"
+        ],
+        "8x8": [
+          "1,4"
+        ]
+      },
+      "grid_target_pixel_counts": {
+        "4x4": {
+          "0,2": 57
+        },
+        "6x6": {
+          "0,3": 30,
+          "1,3": 27
+        },
+        "8x8": {
+          "1,4": 57
+        }
+      },
+      "interior_distance_px": 175.0,
+      "largest_component_px": 29,
+      "local_contrast": 0.03511390301734729,
+      "median_width_px": 2.0,
+      "minimum_width_px": 2.0,
+      "occlusion_fraction": 0.0,
+      "present": true,
+      "resolvability_score": 0.7728986605607155,
+      "resolvable": true
+    },
+    "road": {
+      "aliasing_risk": 1.0,
+      "area_fraction": 0.0061321258544921875,
+      "area_px": 6430,
+      "boundary_distance_px": 0.0,
+      "case_type": "positive",
+      "component_count": 1,
+      "detector_mean_score": 1.0,
+      "extinction": false,
+      "grid_occupancy": {
+        "4x4": [
+          "0,1",
+          "0,3",
+          "1,1",
+          "1,2",
+          "1,3",
+          "2,1",
+          "2,2",
+          "2,3",
+          "3,1"
+        ],
+        "6x6": [
+          "0,2",
+          "0,4",
+          "1,2",
+          "1,4",
+          "2,2",
+          "2,3",
+          "2,4",
+          "3,2",
+          "3,3",
+          "3,4",
+          "4,2",
+          "5,2"
+        ],
+        "8x8": [
+          "0,3",
+          "0,6",
+          "1,3",
+          "1,6",
+          "2,3",
+          "2,6",
+          "3,3",
+          "3,4",
+          "3,6",
+          "4,3",
+          "4,4",
+          "4,5",
+          "4,6",
+          "5,3",
+          "6,3",
+          "7,3"
+        ]
+      },
+      "grid_target_pixel_counts": {
+        "4x4": {
+          "0,1": 820,
+          "0,3": 868,
+          "1,1": 956,
+          "1,2": 10,
+          "1,3": 962,
+          "2,1": 972,
+          "2,2": 926,
+          "2,3": 84,
+          "3,1": 832
+        },
+        "6x6": {
+          "0,2": 541,
+          "0,4": 584,
+          "1,2": 554,
+          "1,4": 574,
+          "2,2": 681,
+          "2,3": 10,
+          "2,4": 672,
+          "3,2": 694,
+          "3,3": 644,
+          "3,4": 366,
+          "4,2": 556,
+          "5,2": 554
+        },
+        "8x8": {
+          "0,3": 401,
+          "0,6": 438,
+          "1,3": 419,
+          "1,6": 430,
+          "2,3": 413,
+          "2,6": 442,
+          "3,3": 543,
+          "3,4": 10,
+          "3,6": 520,
+          "4,3": 558,
+          "4,4": 510,
+          "4,5": 416,
+          "4,6": 84,
+          "5,3": 414,
+          "6,3": 412,
+          "7,3": 420
+        }
+      },
+      "interior_distance_px": 511.0,
+      "largest_component_px": 6430,
+      "local_contrast": 0.09200106300928501,
+      "median_width_px": 2.0,
+      "minimum_width_px": 2.0,
+      "occlusion_fraction": 0.0,
+      "present": true,
+      "resolvability_score": 0.9720037205324976,
+      "resolvable": true
+    },
+    "water": {
+      "aliasing_risk": 0.1548915217781334,
+      "area_fraction": 0.00011730194091796875,
+      "area_px": 123,
+      "boundary_distance_px": 284.0,
+      "case_type": "positive",
+      "component_count": 2,
+      "detector_mean_score": 0.0,
+      "extinction": false,
+      "grid_occupancy": {
+        "4x4": [
+          "1,1",
+          "1,2"
+        ],
+        "6x6": [
+          "2,2",
+          "2,4"
+        ],
+        "8x8": [
+          "3,3",
+          "3,5"
+        ]
+      },
+      "grid_target_pixel_counts": {
+        "4x4": {
+          "1,1": 49,
+          "1,2": 74
+        },
+        "6x6": {
+          "2,2": 49,
+          "2,4": 74
+        },
+        "8x8": {
+          "3,3": 49,
+          "3,5": 74
+        }
+      },
+      "interior_distance_px": 450.0,
+      "largest_component_px": 74,
+      "local_contrast": 0.005446077836546603,
+      "median_width_px": 2.799999952316284,
+      "minimum_width_px": 2.0,
+      "occlusion_fraction": 0.0,
+      "present": true,
+      "resolvability_score": 0.6690612724279131,
+      "resolvable": false
+    }
+  },
+  "geometry": "nadir",
+  "mask_sha256": {
+    "field": "c9bf3b86aa9ee96930cedb5770546efadfeae837281d1e583fe00cc4c5d84390",
+    "road": "0ef02d050cbd436e01367f606239974d5b408e4bb9ccf0a3e00e34d9d746287c",
+    "water": "3c09111c8d2bd8d8702690202679b3ea8bf99569079482426accbc47c9e64195"
+  },
+  "quality": {
+    "blur_sigma": 0.0,
+    "calibration_source_sha256": null,
+    "contrast_scale": 1.0,
+    "degradation": "none",
+    "exposure_ev": 0.0,
+    "haze_strength": 0.0,
+    "jpeg_quality": 100,
+    "saturation_scale": 1.0
+  },
+  "relief_displacement": {
+    "corner_displacement_m": 232.3262902138048,
+    "corner_displacement_px": 40.851919123717764,
+    "dem_available": true,
+    "displacement_ratio": 0.05647442626953125,
+    "edge_displacement_px": 28.886669036865236,
+    "height_agl_m": 8000.0,
+    "injected": false,
+    "relief_m": 451.79541015625
+  },
+  "rgb_sha256": "746c87384b94c27f549082e6d8a4c21763f84ec215be53df9cdd62a224a7fef0",
+  "schema_version": "4.0.0",
+  "site_id": "site_0115",
+  "source_manifest_sha256": "ca154a85eb58342708839ee4efc4330485fc7036b83921c8c921f99e0eea64e4",
+  "split": "test",
+  "target_class": "road",
+  "view_id": "view_a8km_nadir"
+}

@@ -1,0 +1,14 @@
+{
+  "altitude_agl_m": 8000.0,
+  "ground_height_m": 5823.523748259237,
+  "ground_width_m": 5823.523748259237,
+  "gsd_m_per_px": 5.687034910409412,
+  "height_px": 1024,
+  "horizontal_fov_deg": 40.0,
+  "latitude": 36.6355547983522,
+  "longitude": -111.64993704743623,
+  "pitch_deg": 0.0,
+  "source_crs": "EPSG:32612",
+  "width_px": 1024,
+  "yaw_deg": 0.0
+}
