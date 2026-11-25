@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this data, please cite the paper."
+title: "CanyonBench-Trace data: follow-up experiments, human audit, and balloon-flight frames"
+type: dataset
+authors:
+  - family-names: "Shamsi"
+    given-names: "Zafir"
+license: CC-BY-4.0
+repository-code: "https://github.com/ZShamsi987/canyonbench"
+url: "https://github.com/ZShamsi987/canyonbench-data"
+preferred-citation:
+  type: conference-paper
+  title: "CanyonBench-Trace: Testing Spatial Grounding in Aerial Vision-Language Models under Controlled Camera Geometry"
+  authors:
+    - family-names: "Shamsi"
+      given-names: "Zafir"
+    - family-names: "Vignesh"
+      given-names: "Atharva"
+    - family-names: "Mittal"
+      given-names: "Kunsh"
+    - family-names: "Asefa"
+      given-names: "Samuel"
+    - family-names: "Gentela"
+      given-names: "Pranav"
+    - family-names: "Kongara"
+      given-names: "Prabhav"
+    - family-names: "Yogeswaran"
+      given-names: "Pranav"
+    - family-names: "Saravana kumar"
+      given-names: "Krish"
+  collection-title: "AAAI-27 Workshop on GSR-VLM"
+  year: 2027
